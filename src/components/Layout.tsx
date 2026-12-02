@@ -13,8 +13,12 @@ export default function Layout({ children }: { children: ReactNode }) {
           {SITE.legalName}
         </a>
         <nav className="flex gap-6 text-sm text-slate-300">
-          <a className="transition hover:text-white" href="/support/">Support</a>
-          <a className="transition hover:text-white" href="/privacy/">Privacy</a>
+          <a className="transition hover:text-white" href="/support/">
+            Support
+          </a>
+          <a className="transition hover:text-white" href="/privacy/">
+            Privacy
+          </a>
         </nav>
       </header>
       <motion.main
@@ -27,8 +31,12 @@ export default function Layout({ children }: { children: ReactNode }) {
       </motion.main>
       <footer className="mx-auto w-full max-w-5xl px-6 py-10 text-sm text-slate-400">
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6">
-          <span>© {SITE.year} {SITE.legalName}. All rights reserved.</span>
-          <a className="transition hover:text-white" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+          <span>
+            © {SITE.year} {SITE.legalName}. All rights reserved.
+          </span>
+          <a className="transition hover:text-white" href={`mailto:${SITE.supportEmail}`}>
+            {SITE.supportEmail}
+          </a>
         </div>
       </footer>
     </div>

@@ -1,0 +1,84 @@
+name: ci
+
+# Hosted CI for the Pages site. docs/ is committed build output, so besides the
+# usual build/lint/format/typecheck/tests there is an in-sync check: rebuild and
+# fail if docs/ differs from what is committed (a stale docs/ publishes the
+# wrong site). Later steps use `if: ${{ !cancelled() }}` so one failure still
+# reports the rest.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # BLOCKING — build, docs in sync, lint, format, typecheck, tests (one npm ci).
+  site:
+    name: Site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Build (tsc + vite + postbuild)
+        run: npm run build
+      - name: docs/ is in sync with src/
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -n "$(git status --porcelain -- docs)" ]; then
+            echo "::error::docs/ is out of date. Run 'npm run build' and commit docs/."
+            git status --porcelain -- docs
+            exit 1
+          fi
+      - name: Lint (eslint)
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Format (prettier)
+        if: ${{ !cancelled() }}
+        run: npm run format:check
+      - name: Type Check (tsc)
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+      - name: Unit tests (vitest)
+        if: ${{ !cancelled() }}
+        run: npm test
+
+  # BLOCKING — semgrep SAST over source, scripts and tests.
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install semgrep
+      - name: Semgrep SAST
+        run: >
+          semgrep scan --config p/javascript --config p/typescript --config p/react
+          --config p/secrets --error --metrics off src/ scripts/ tests/
+
+  # BLOCKING — secret scan over the whole repo.
+  secret-scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - name: gitleaks (pinned + checksum-verified)
+        run: |
+          VER=8.21.2
+          SHA=5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba
+          curl -sSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz"
+          echo "${SHA}  gitleaks.tar.gz" | sha256sum -c -
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks detect --source . --no-banner --redact --exit-code 1
