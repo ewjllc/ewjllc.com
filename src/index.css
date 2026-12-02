@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-void: #07080d;
+  /* Focus ring: cyan-300 on the #07080d void is ~13:1 (WCAG needs 3:1). */
+  --color-focus: #67e8f9;
 }
 
 html {
@@ -55,5 +57,95 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob {
     animation: none !important;
+  }
+}
+
+/*
+ * One interaction vocabulary for the whole site. Hover and keyboard focus
+ * share the same rule, so a focused element looks as "lit" as a hovered one,
+ * and every interactive element gets the same visible focus ring.
+ */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Inline / nav text links */
+.link {
+  transition: color 0.2s;
+}
+.link:hover,
+.link:focus-visible {
+  color: #fff;
+}
+
+/* Filled pill button (primary) */
+.btn-primary {
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: #a5f3fc;
+}
+
+/* Outline pill button (secondary) */
+.btn-secondary {
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* Linked card: border lights up; the arrow nudge keys off the same states */
+.card-link {
+  transition: border-color 0.2s;
+}
+.card-link:hover,
+.card-link:focus-visible {
+  border-color: rgb(103 232 249 / 0.4);
+}
+.card-link:hover .card-glow,
+.card-link:focus-visible .card-glow {
+  background: rgb(34 211 238 / 0.3);
+}
+.card-link:hover .card-arrow,
+.card-link:focus-visible .card-arrow {
+  transform: translateX(0.25rem);
+}
+.card-glow,
+.card-arrow {
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .link,
+  .btn-primary,
+  .btn-secondary,
+  .card-link,
+  .card-glow,
+  .card-arrow {
+    transition: none;
+  }
+  .card-link:hover .card-arrow,
+  .card-link:focus-visible .card-arrow {
+    transform: none;
   }
 }

@@ -1,4 +1,6 @@
 /** Component tests: each route renders the content Apple's reviewers and users need to find. */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import App from "../src/App";
@@ -60,5 +62,33 @@ describe("company details", () => {
     renderAt("/");
     const links = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(links).toEqual(expect.arrayContaining(["/privacy/", "/support/"]));
+  });
+});
+
+describe("interaction states", () => {
+  it("gives every link an accessible name and keeps it keyboard-focusable", () => {
+    for (const path of ["/", "/privacy/", "/support/"]) {
+      const { unmount } = renderAt(path);
+      for (const link of screen.getAllByRole("link")) {
+        expect(link, `${path} ${link.outerHTML}`).toHaveAccessibleName();
+        expect(link).not.toHaveAttribute("tabindex", "-1");
+        link.focus();
+        expect(link).toHaveFocus();
+      }
+      unmount();
+    }
+  });
+
+  it("keeps the decorative card arrow out of the Promptuary link's accessible name", () => {
+    renderAt("/");
+    const card = screen.getByRole("link", { name: /Promptuary.*promptuary\.school$/s });
+    expect(card).toBeInTheDocument();
+    expect(card).not.toHaveAccessibleName(/→/);
+  });
+
+  it("defines one shared focus-visible ring and a reduced-motion override", () => {
+    const css = readFileSync(resolve(__dirname, "../src/index.css"), "utf8");
+    expect(css).toMatch(/:focus-visible\s*{[^}]*outline:\s*2px solid var\(--color-focus\)/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.card-link/);
   });
 });
