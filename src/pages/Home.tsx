@@ -23,12 +23,6 @@ export default function Home() {
   return (
     <>
       <section className="pb-24 pt-20 sm:pt-28">
-        <motion.p
-          {...rise(0)}
-          className="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-cyan-300/80"
-        >
-          Software company
-        </motion.p>
         <motion.h1
           {...rise(1)}
           className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-7xl"
@@ -56,9 +50,14 @@ export default function Home() {
         <motion.a
           {...reveal(0)}
           href={SITE.productUrl}
-          className="card-link relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur md:col-span-3"
+          className="card-link relative rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur md:col-span-3"
         >
-          <div className="absolute -right-16 -top-16 card-glow h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[calc(1.5rem-1px)] [clip-path:inset(0_round_calc(1.5rem-1px))]"
+          >
+            <div className="card-glow absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
+          </div>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">Product</p>
           <h2 className="mt-3 text-3xl font-semibold text-white">{SITE.productName}</h2>
           <p className="mt-3 max-w-md text-slate-300">
