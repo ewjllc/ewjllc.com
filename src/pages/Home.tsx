@@ -43,16 +43,10 @@ export default function Home() {
           {SITE.productName}.
         </motion.p>
         <motion.div {...rise(3)} className="mt-10 flex flex-wrap gap-4">
-          <a
-            href={SITE.productUrl}
-            className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-cyan-200"
-          >
+          <a href={SITE.productUrl} className="btn-primary">
             Visit {SITE.productName}
           </a>
-          <a
-            href="/support/"
-            className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
+          <a href="/support/" className="btn-secondary">
             Get support
           </a>
         </motion.div>
@@ -62,16 +56,19 @@ export default function Home() {
         <motion.a
           {...reveal(0)}
           href={SITE.productUrl}
-          className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur transition hover:border-cyan-300/40 md:col-span-3"
+          className="card-link relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur md:col-span-3"
         >
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl transition group-hover:bg-cyan-400/30" />
+          <div className="absolute -right-16 -top-16 card-glow h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">Product</p>
           <h2 className="mt-3 text-3xl font-semibold text-white">{SITE.productName}</h2>
           <p className="mt-3 max-w-md text-slate-300">
             Personalized learning materials, made for your child. Learn more at promptuary.school.
           </p>
           <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200">
-            promptuary.school <span className="transition group-hover:translate-x-1">→</span>
+            promptuary.school{" "}
+            <span aria-hidden className="card-arrow">
+              →
+            </span>
           </span>
         </motion.a>
 
@@ -86,7 +83,7 @@ export default function Home() {
           </p>
           <a
             href={`mailto:${SITE.supportEmail}`}
-            className="mt-6 inline-block break-all text-sm font-semibold text-indigo-200 hover:text-white"
+            className="link mt-6 inline-block break-all text-sm font-semibold text-indigo-200"
           >
             {SITE.supportEmail}
           </a>

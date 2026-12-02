@@ -38,10 +38,7 @@ export default function Privacy() {
       <h2 className={h2}>Our apps</h2>
       <p className={p}>
         Each {SITE.legalName} app has its own privacy practices. For {SITE.productName}, see{" "}
-        <a
-          className="text-cyan-200 underline underline-offset-4 hover:text-white"
-          href={SITE.productUrl}
-        >
+        <a className="link text-cyan-200 underline underline-offset-4" href={SITE.productUrl}>
           promptuary.school
         </a>
         .
@@ -57,7 +54,7 @@ export default function Privacy() {
       <p className={p}>
         We may update this policy and will change the date above when we do. Questions? Email{" "}
         <a
-          className="text-cyan-200 underline underline-offset-4 hover:text-white"
+          className="link text-cyan-200 underline underline-offset-4"
           href={`mailto:${SITE.supportEmail}`}
         >
           {SITE.supportEmail}

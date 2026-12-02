@@ -9,10 +9,7 @@ export default function Support() {
         Need help with {SITE.productName} or any other {SITE.legalName} app? Email us and we will
         get back to you, usually within two business days.
       </p>
-      <a
-        href={`mailto:${SITE.supportEmail}`}
-        className="mt-8 inline-block rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-cyan-200"
-      >
+      <a href={`mailto:${SITE.supportEmail}`} className="btn-primary mt-8 inline-block">
         {SITE.supportEmail}
       </a>
       <h2 className="mt-14 text-xl font-semibold text-white">Helpful details to include</h2>
@@ -23,10 +20,7 @@ export default function Support() {
       </ul>
       <p className="mt-10 text-slate-300">
         You can also learn more about {SITE.productName} at{" "}
-        <a
-          className="text-cyan-200 underline underline-offset-4 hover:text-white"
-          href={SITE.productUrl}
-        >
+        <a className="link text-cyan-200 underline underline-offset-4" href={SITE.productUrl}>
           promptuary.school
         </a>
         .
