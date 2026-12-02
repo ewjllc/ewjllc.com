@@ -10,8 +10,10 @@ import { existsSync, readFileSync } from "node:fs";
 const read = (p: string) => readFileSync(`docs/${p}`, "utf8");
 
 describe("docs/ is a valid GitHub Pages site", () => {
-  it("has the custom domain CNAME", () => {
-    expect(read("CNAME").trim()).toBe("ewjllc.com");
+  // TEMPORARY (issue 10): the custom domain is removed for one merge so GitHub Pages re-runs its
+  // domain check and requests the HTTPS certificate. The follow-up PR reverts this assertion.
+  it("has no custom domain CNAME while the domain is being re-registered", () => {
+    expect(existsSync("docs/CNAME")).toBe(false);
   });
 
   it("has .nojekyll so Pages does not process the build output", () => {
